@@ -123,25 +123,36 @@ export default function BusinessDashboard() {
 
         {activeView === "alerts" && (
           <div className="space-y-6">
-            <Card className="border-slate-200 shadow-sm bg-white">
-              <CardHeader className="border-b border-slate-100 bg-slate-50/50 pb-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-lg font-semibold text-slate-900">Initiate Customer Contact</CardTitle>
-                    <p className="text-sm text-slate-500 mt-1">Notify a customer that you will be contacting them. This creates a verified alert on their device.</p>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="grid grid-cols-2 gap-6">
-                   <div className="space-y-2">
-                     <Label>Customer ID / Phone / Email</Label>
-                     <Input placeholder="user_8f92... or +1 (555)..." />
+            <Card className="border-slate-200 shadow-md bg-white overflow-hidden">
+              <div className="border-b border-slate-100 bg-slate-50/80 p-6">
+                <div className="flex items-center gap-3 mb-2">
+                   <div className="p-2 bg-indigo-100 text-indigo-700 rounded-lg">
+                     <BellRing size={20} />
                    </div>
-                   <div className="space-y-2">
-                     <Label>Communication Channel</Label>
+                   <h2 className="text-xl font-bold text-slate-900">Initiate Customer Contact</h2>
+                </div>
+                <p className="text-slate-600 ml-11">
+                  Notify a customer that you will be contacting them. This creates a verified alert on their device.
+                </p>
+              </div>
+              
+              <CardContent className="p-8">
+                <div className="grid grid-cols-2 gap-8">
+                   <div className="space-y-3">
+                     <Label className="text-slate-900 font-semibold text-base">Customer Identity</Label>
+                     <Input 
+                        placeholder="Enter Customer ID, Phone, or Email..." 
+                        className="h-12 border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 text-lg"
+                     />
+                     <p className="text-xs text-slate-500">
+                        Target the user who will receive this alert.
+                     </p>
+                   </div>
+                   
+                   <div className="space-y-3">
+                     <Label className="text-slate-900 font-semibold text-base">Communication Channel</Label>
                      <Select defaultValue="call">
-                       <SelectTrigger>
+                       <SelectTrigger className="h-12 border-slate-300 text-lg">
                          <SelectValue />
                        </SelectTrigger>
                        <SelectContent>
@@ -152,9 +163,13 @@ export default function BusinessDashboard() {
                        </SelectContent>
                      </Select>
                    </div>
-                   <div className="space-y-2 col-span-2">
-                     <Label>Required Proofs (ZKP)</Label>
-                     <div className="grid grid-cols-2 gap-4 border border-slate-200 rounded-lg p-4 bg-slate-50">
+
+                   <div className="space-y-4 col-span-2 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                     <Label className="text-slate-900 font-semibold text-base flex items-center gap-2">
+                        <ShieldCheck size={18} className="text-indigo-600" />
+                        Required Proofs (ZKP Request)
+                     </Label>
+                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                        {[
                          { id: "age", label: "Age > 18" },
                          { id: "residency", label: "Residency (State)" },
@@ -163,9 +178,13 @@ export default function BusinessDashboard() {
                          { id: "employment", label: "Employment Status" },
                          { id: "income", label: "Income Verification" },
                        ].map((item) => (
-                         <div key={item.id} className="flex items-center space-x-2">
-                           <input type="checkbox" id={item.id} className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-600" />
-                           <label htmlFor={item.id} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                         <div key={item.id} className="flex items-center space-x-3 p-3 bg-white rounded-lg border border-slate-200 hover:border-indigo-300 transition-colors cursor-pointer">
+                           <input 
+                              type="checkbox" 
+                              id={item.id} 
+                              className="w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer" 
+                           />
+                           <label htmlFor={item.id} className="text-sm font-medium text-slate-700 cursor-pointer select-none">
                              {item.label}
                            </label>
                          </div>
@@ -173,13 +192,17 @@ export default function BusinessDashboard() {
                      </div>
                    </div>
 
-                   <div className="space-y-2 col-span-2">
-                     <Label>Verification Context</Label>
-                     <Input placeholder="e.g. Discussing suspicious transaction #9921..." />
+                   <div className="space-y-3 col-span-2">
+                     <Label className="text-slate-900 font-semibold text-base">Verification Context</Label>
+                     <Input 
+                        placeholder="e.g. Discussing suspicious transaction #9921..." 
+                        className="h-12 border-slate-300 text-lg"
+                     />
                    </div>
-                   <div className="col-span-2 flex justify-end">
-                     <Button className="bg-slate-900 text-white hover:bg-slate-800 gap-2">
-                       <BellRing size={16} /> Send Verified Alert
+                   
+                   <div className="col-span-2 pt-4 flex justify-end">
+                     <Button size="lg" className="bg-slate-900 text-white hover:bg-slate-800 gap-2 h-14 px-8 text-lg font-semibold shadow-xl shadow-slate-200">
+                       <BellRing size={20} /> Send Verified Alert
                      </Button>
                    </div>
                 </div>
