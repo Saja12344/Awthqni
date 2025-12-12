@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Scan, Camera, Clock, ShieldCheck, ChevronRight } from "lucide-react";
+import { Link } from "wouter";
+import { Scan, Camera, Clock, ShieldCheck, ChevronRight, FileSignature, ArrowRight } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_dark_digital_security_background_with_neon_accents.png";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -110,6 +111,39 @@ export default function Home() {
           ))}
         </Card>
       </div>
+
+      {/* P2P Agreement Section */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="p-1 rounded-3xl bg-gradient-to-r from-primary/20 via-purple-500/20 to-primary/20"
+      >
+        <Card className="border-0 bg-background/90 backdrop-blur-xl overflow-hidden">
+          <div className="p-5 space-y-4">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="font-bold text-lg">P2P Agreements</h3>
+                <p className="text-xs text-muted-foreground">Create secure contracts & handshakes</p>
+              </div>
+              <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                <FileSignature size={20} />
+              </div>
+            </div>
+            
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Scan a peer's QR code to instantly establish a verified agreement, sign an NDA, or exchange contact cards securely.
+            </p>
+
+            <Link href="/agreement">
+              <Button className="w-full gap-2 group">
+                Start New Agreement 
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </div>
+        </Card>
+      </motion.div>
     </div>
   );
 }
