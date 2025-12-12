@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearch } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   AlertTriangle, 
@@ -21,7 +22,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function Management() {
-  const [activeTab, setActiveTab] = useState("cards");
+  const search = useSearch();
+  const searchParams = new URLSearchParams(search);
+  const defaultTab = searchParams.get("tab") || "cards";
+  const [activeTab, setActiveTab] = useState(defaultTab);
+
+  useEffect(() => {
+    const tab = searchParams.get("tab");
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [search]);
 
   return (
     <div className="p-4 pt-8 max-w-md mx-auto h-full flex flex-col">

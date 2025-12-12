@@ -22,7 +22,7 @@ export default function Home() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative aspect-square w-full max-w-[300px] mx-auto rounded-3xl overflow-hidden border border-primary/20 shadow-2xl shadow-primary/10 group"
+        className="relative aspect-square w-full max-w-[200px] mx-auto rounded-3xl overflow-hidden border border-primary/20 shadow-2xl shadow-primary/10 group"
       >
         <div className="absolute inset-0 bg-background/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-6 text-center">
           <div className="relative w-48 h-48 mb-6">
@@ -63,32 +63,13 @@ export default function Home() {
         />
       </motion.div>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-3 gap-4">
-        {[
-          { icon: Scan, label: "Scan QR", color: "text-primary" },
-          { icon: Camera, label: "Camera", color: "text-foreground" },
-          { icon: Clock, label: "History", color: "text-foreground" },
-        ].map((action, i) => (
-          <motion.button
-            key={action.label}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex flex-col items-center justify-center p-4 rounded-2xl bg-secondary/50 border border-border hover:border-primary/50 hover:bg-secondary transition-colors gap-2"
-          >
-            <div className={`p-2 rounded-full bg-background ${action.color}`}>
-              <action.icon size={24} />
-            </div>
-            <span className="text-xs font-medium">{action.label}</span>
-          </motion.button>
-        ))}
-      </div>
-
       {/* Recent Activity Snippet */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
            <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Recent Verifications</h3>
-           <Button variant="ghost" size="sm" className="text-xs h-8">View All</Button>
+           <Link href="/management?tab=history">
+             <Button variant="ghost" size="sm" className="text-xs h-8">View All</Button>
+           </Link>
         </div>
         
         <Card className="p-0 overflow-hidden bg-card/50 border-border/50 backdrop-blur-md">
