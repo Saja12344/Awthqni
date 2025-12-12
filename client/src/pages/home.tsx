@@ -161,6 +161,14 @@ export default function Home() {
           </div>
         </Card>
       </motion.div>
+      {/* Business Link (Footer) */}
+      <div className="text-center pt-8 pb-4">
+        <Link href="/business">
+          <a className="text-[10px] text-muted-foreground hover:text-primary transition-colors font-mono uppercase tracking-widest">
+            Enter Business Portal →
+          </a>
+        </Link>
+      </div>
     </div>
   );
 }
