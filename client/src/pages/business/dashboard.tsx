@@ -1,0 +1,271 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import { 
+  ShieldCheck, 
+  Search, 
+  BellRing, 
+  Users, 
+  Settings, 
+  LogOut,
+  Plus,
+  CheckCircle2,
+  Clock,
+  XCircle,
+  Filter,
+  Phone
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+export default function BusinessDashboard() {
+  const [activeView, setActiveView] = useState("verifications");
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex font-sans text-slate-900">
+      {/* Sidebar */}
+      <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col fixed inset-y-0 z-50">
+        <div className="p-6 border-b border-slate-800">
+          <div className="flex items-center gap-2 text-white font-bold text-lg">
+            <div className="bg-indigo-600 p-1.5 rounded-lg">
+              <ShieldCheck size={18} />
+            </div>
+            ZeroVault <span className="text-slate-500 font-normal">Biz</span>
+          </div>
+        </div>
+        
+        <nav className="flex-1 p-4 space-y-1">
+          {[
+            { id: "verifications", icon: ShieldCheck, label: "Verifications" },
+            { id: "alerts", icon: BellRing, label: "Comms Alerts" },
+            { id: "customers", icon: Users, label: "Customers" },
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveView(item.id)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                activeView === item.id 
+                  ? "bg-indigo-600 text-white" 
+                  : "hover:bg-slate-800 text-slate-400 hover:text-white"
+              }`}
+            >
+              <item.icon size={18} />
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="p-4 border-t border-slate-800 space-y-1">
+          <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800">
+            <Settings size={18} /> Settings
+          </button>
+          <Link href="/business">
+            <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800">
+              <LogOut size={18} /> Logout
+            </button>
+          </Link>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 ml-64 p-8">
+        <header className="flex items-center justify-between mb-8">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">
+              {activeView === "verifications" ? "Identity Verifications" : 
+               activeView === "alerts" ? "Communication Alerts" : "Customer Directory"}
+            </h1>
+            <p className="text-slate-500 text-sm mt-1">Manage your secure customer interactions.</p>
+          </div>
+          
+          <div className="flex items-center gap-3">
+             <div className="relative w-64">
+               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+               <Input className="pl-9 bg-white border-slate-200" placeholder="Search users..." />
+             </div>
+             <Button className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2">
+               <Plus size={16} /> New Request
+             </Button>
+          </div>
+        </header>
+
+        {activeView === "alerts" && (
+          <div className="space-y-6">
+            <Card className="border-slate-200 shadow-sm bg-white">
+              <CardHeader className="border-b border-slate-100 bg-slate-50/50 pb-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-lg font-semibold text-slate-900">Send Communication Alert</CardTitle>
+                    <p className="text-sm text-slate-500 mt-1">Notify a customer that you will be contacting them to prevent fraud.</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-2 gap-6">
+                   <div className="space-y-2">
+                     <Label>Customer ID / Phone / Email</Label>
+                     <Input placeholder="user_8f92... or +1 (555)..." />
+                   </div>
+                   <div className="space-y-2">
+                     <Label>Communication Channel</Label>
+                     <Select defaultValue="call">
+                       <SelectTrigger>
+                         <SelectValue />
+                       </SelectTrigger>
+                       <SelectContent>
+                         <SelectItem value="call">Phone Call</SelectItem>
+                         <SelectItem value="sms">SMS / Text</SelectItem>
+                         <SelectItem value="email">Email</SelectItem>
+                         <SelectItem value="visit">In-Person Visit</SelectItem>
+                       </SelectContent>
+                     </Select>
+                   </div>
+                   <div className="space-y-2 col-span-2">
+                     <Label>Verification Context</Label>
+                     <Input placeholder="e.g. Discussing suspicious transaction #9921..." />
+                   </div>
+                   <div className="col-span-2 flex justify-end">
+                     <Button className="bg-slate-900 text-white hover:bg-slate-800 gap-2">
+                       <BellRing size={16} /> Send Verified Alert
+                     </Button>
+                   </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <h3 className="text-lg font-bold text-slate-900 mt-8">Alert History</h3>
+            <Card className="border-slate-200 shadow-sm overflow-hidden bg-white">
+              <Table>
+                <TableHeader className="bg-slate-50">
+                  <TableRow>
+                    <TableHead>Customer</TableHead>
+                    <TableHead>Channel</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Time Sent</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {[
+                    { user: "Alex Doe (user_x92)", type: "Phone Call", status: "Authorized", time: "2 mins ago" },
+                    { user: "Sarah Smith (user_k11)", type: "SMS", status: "Pending", time: "15 mins ago" },
+                    { user: "Mike Jones (user_m22)", type: "Email", status: "Expired", time: "2 hours ago" },
+                  ].map((row, i) => (
+                    <TableRow key={i}>
+                      <TableCell className="font-medium text-slate-900">{row.user}</TableCell>
+                      <TableCell className="flex items-center gap-2">
+                         <Phone size={14} className="text-slate-400" /> {row.type}
+                      </TableCell>
+                      <TableCell>
+                        {row.status === "Authorized" && (
+                          <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border-green-200 shadow-none font-medium">Authorized</Badge>
+                        )}
+                        {row.status === "Pending" && (
+                          <Badge className="bg-orange-100 text-orange-700 hover:bg-orange-100 border-orange-200 shadow-none font-medium">Pending</Badge>
+                        )}
+                        {row.status === "Expired" && (
+                          <Badge className="bg-slate-100 text-slate-600 hover:bg-slate-100 border-slate-200 shadow-none font-medium">Expired</Badge>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-slate-500">{row.time}</TableCell>
+                      <TableCell>
+                        <Button variant="ghost" size="sm" className="text-slate-500">Details</Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </div>
+        )}
+
+        {activeView === "verifications" && (
+          <div className="space-y-6">
+             <div className="grid grid-cols-3 gap-6">
+               <Card className="border-slate-200 shadow-sm bg-white">
+                 <CardContent className="p-6">
+                   <div className="text-sm font-medium text-slate-500">Active Requests</div>
+                   <div className="text-3xl font-bold text-slate-900 mt-2">12</div>
+                 </CardContent>
+               </Card>
+               <Card className="border-slate-200 shadow-sm bg-white">
+                 <CardContent className="p-6">
+                   <div className="text-sm font-medium text-slate-500">Verified Today</div>
+                   <div className="text-3xl font-bold text-green-600 mt-2">145</div>
+                 </CardContent>
+               </Card>
+               <Card className="border-slate-200 shadow-sm bg-white">
+                 <CardContent className="p-6">
+                   <div className="text-sm font-medium text-slate-500">Failed Checks</div>
+                   <div className="text-3xl font-bold text-red-600 mt-2">3</div>
+                 </CardContent>
+               </Card>
+             </div>
+
+             <Card className="border-slate-200 shadow-sm overflow-hidden bg-white">
+               <TableHeader className="bg-slate-50 border-b border-slate-100">
+                  <div className="flex items-center justify-between p-4">
+                    <h3 className="font-semibold text-slate-900">Recent Verification Logs</h3>
+                    <Button variant="outline" size="sm" className="gap-2 text-slate-600">
+                      <Filter size={14} /> Filter
+                    </Button>
+                  </div>
+               </TableHeader>
+               <Table>
+                <TableHeader className="bg-slate-50">
+                  <TableRow>
+                    <TableHead>Transaction ID</TableHead>
+                    <TableHead>Verification Type</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Timestamp</TableHead>
+                    <TableHead className="text-right">Proof</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {[
+                    { id: "tx_9921_abc", type: "Age > 21", status: "Verified", time: "10:42 AM" },
+                    { id: "tx_8832_xyz", type: "Full Identity", status: "Verified", time: "10:15 AM" },
+                    { id: "tx_7721_failed", type: "Residency Check", status: "Failed", time: "09:30 AM" },
+                    { id: "tx_6654_def", type: "P2P Agreement", status: "Verified", time: "Yesterday" },
+                  ].map((row, i) => (
+                    <TableRow key={i}>
+                      <TableCell className="font-mono text-xs text-slate-500">{row.id}</TableCell>
+                      <TableCell className="font-medium text-slate-900">{row.type}</TableCell>
+                      <TableCell>
+                        {row.status === "Verified" ? (
+                          <div className="flex items-center gap-1.5 text-green-700 text-sm font-medium">
+                            <CheckCircle2 size={14} /> Verified
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1.5 text-red-600 text-sm font-medium">
+                            <XCircle size={14} /> Failed
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-slate-500">{row.time}</TableCell>
+                      <TableCell className="text-right">
+                        <Button variant="link" size="sm" className="text-indigo-600 h-auto p-0">View ZK Proof</Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+             </Card>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

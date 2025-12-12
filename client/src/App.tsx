@@ -8,6 +8,8 @@ import Home from "@/pages/home";
 import Management from "@/pages/management";
 import Generate from "@/pages/generate";
 import Agreement from "@/pages/agreement";
+import BusinessLanding from "@/pages/business/landing";
+import BusinessDashboard from "@/pages/business/dashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +20,11 @@ function Router() {
         <Route path="/management" component={Management} />
         <Route path="/generate" component={Generate} />
         <Route path="/agreement" component={Agreement} />
+        
+        {/* Business Routes - Note: In a real app, these might be on a subdomain or separate layout */}
+        <Route path="/business" component={BusinessLanding} />
+        <Route path="/business/dashboard" component={BusinessDashboard} />
+        
         <Route component={NotFound} />
       </Switch>
     </Layout>
