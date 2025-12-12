@@ -63,6 +63,40 @@ export default function Home() {
         />
       </motion.div>
 
+      {/* Incoming Verification Alerts */}
+      <motion.div 
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        className="space-y-3"
+      >
+         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+           <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+           Incoming Alerts
+         </h3>
+         
+         <div className="grid gap-3">
+           <Card className="bg-gradient-to-br from-secondary/50 to-background border-l-4 border-l-orange-500 overflow-hidden relative group cursor-pointer hover:bg-secondary/70 transition-colors">
+              <CardContent className="p-4 flex items-center gap-4">
+                 <div className="p-3 bg-orange-500/10 text-orange-500 rounded-xl">
+                    <ShieldCheck size={20} />
+                 </div>
+                 <div className="flex-1">
+                    <div className="flex justify-between items-start">
+                       <h4 className="font-bold text-sm">Chase Bank Support</h4>
+                       <span className="text-[10px] bg-orange-500/10 text-orange-500 px-2 py-0.5 rounded-full font-mono">Pending</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1 leading-tight">
+                       Requesting to call you regarding transaction #9921.
+                    </p>
+                    <div className="text-[10px] text-muted-foreground font-mono mt-2 flex items-center gap-2">
+                       <Clock size={10} /> Expiring in 4:30 mins
+                    </div>
+                 </div>
+              </CardContent>
+           </Card>
+         </div>
+      </motion.div>
+
       {/* Recent Activity Snippet */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
