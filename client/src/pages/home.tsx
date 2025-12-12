@@ -71,7 +71,7 @@ export default function Home() {
       >
          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-           Incoming Alerts
+           Verified Incoming Comms
          </h3>
          
          <div className="grid gap-3">
@@ -83,13 +83,15 @@ export default function Home() {
                  <div className="flex-1">
                     <div className="flex justify-between items-start">
                        <h4 className="font-bold text-sm">Chase Bank Support</h4>
-                       <span className="text-[10px] bg-orange-500/10 text-orange-500 px-2 py-0.5 rounded-full font-mono">Pending</span>
+                       <span className="text-[10px] bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full font-mono flex items-center gap-1">
+                         <ShieldCheck size={10} /> Authorized
+                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1 leading-tight">
-                       Requesting to call you regarding transaction #9921.
+                       Scheduled to call you regarding transaction #9921.
                     </p>
                     <div className="text-[10px] text-muted-foreground font-mono mt-2 flex items-center gap-2">
-                       <Clock size={10} /> Expiring in 4:30 mins
+                       <Clock size={10} /> Expected in 2 mins
                     </div>
                  </div>
               </CardContent>
