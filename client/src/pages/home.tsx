@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Scan, Camera, Clock, ShieldCheck, ChevronRight, FileSignature, ArrowRight } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_dark_digital_security_background_with_neon_accents.png";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
