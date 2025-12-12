@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Scan, Camera, Clock, ShieldCheck, ChevronRight, FileSignature, ArrowRight } from "lucide-react";
+import { Scan, Camera, Clock, ShieldCheck, ChevronRight, FileSignature, ArrowRight, Check, X } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_dark_digital_security_background_with_neon_accents.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -75,6 +75,46 @@ export default function Home() {
          </h3>
          
          <div className="grid gap-3">
+           {/* Data Access Request Card */}
+           <Card className="bg-gradient-to-br from-secondary/50 to-background border-l-4 border-l-primary overflow-hidden relative group">
+              <CardContent className="p-4 flex flex-col gap-3">
+                 <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                       <div className="p-2 bg-primary/10 text-primary rounded-lg">
+                          <ShieldCheck size={18} />
+                       </div>
+                       <div>
+                          <h4 className="font-bold text-sm">Chase Bank Request</h4>
+                          <span className="text-[10px] text-muted-foreground">ID: #REQ-9921</span>
+                       </div>
+                    </div>
+                    <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-mono animate-pulse">
+                      Action Required
+                    </span>
+                 </div>
+                 
+                 <div className="bg-secondary/30 rounded-lg p-3 space-y-2">
+                    <p className="text-xs font-medium text-muted-foreground">Requesting access to:</p>
+                    <div className="flex flex-wrap gap-2">
+                       {["Age > 21", "Residency: NY", "Credit Score"].map(tag => (
+                         <span key={tag} className="text-[10px] bg-background border border-border px-2 py-1 rounded text-foreground font-mono">
+                           {tag}
+                         </span>
+                       ))}
+                    </div>
+                 </div>
+
+                 <div className="flex gap-2 mt-1">
+                    <Button size="sm" className="flex-1 bg-green-500/10 text-green-500 hover:bg-green-500/20 border border-green-500/20 h-8 text-xs font-bold gap-1">
+                       <Check size={14} /> APPROVE
+                    </Button>
+                    <Button size="sm" className="flex-1 bg-red-500/10 text-red-500 hover:bg-red-500/20 border border-red-500/20 h-8 text-xs font-bold gap-1">
+                       <X size={14} /> DENY
+                    </Button>
+                 </div>
+              </CardContent>
+           </Card>
+
            <Card className="bg-gradient-to-br from-secondary/50 to-background border-l-4 border-l-orange-500 overflow-hidden relative group cursor-pointer hover:bg-secondary/70 transition-colors">
               <CardContent className="p-4 flex items-center gap-4">
                  <div className="p-3 bg-orange-500/10 text-orange-500 rounded-xl">

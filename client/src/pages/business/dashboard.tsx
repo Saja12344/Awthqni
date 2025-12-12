@@ -133,6 +133,27 @@ export default function BusinessDashboard() {
                      </Select>
                    </div>
                    <div className="space-y-2 col-span-2">
+                     <Label>Required Proofs (ZKP)</Label>
+                     <div className="grid grid-cols-2 gap-4 border border-slate-200 rounded-lg p-4 bg-slate-50">
+                       {[
+                         { id: "age", label: "Age > 18" },
+                         { id: "residency", label: "Residency (State)" },
+                         { id: "credit", label: "Credit Score > 700" },
+                         { id: "license", label: "Valid Driver License" },
+                         { id: "employment", label: "Employment Status" },
+                         { id: "income", label: "Income Verification" },
+                       ].map((item) => (
+                         <div key={item.id} className="flex items-center space-x-2">
+                           <input type="checkbox" id={item.id} className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-600" />
+                           <label htmlFor={item.id} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                             {item.label}
+                           </label>
+                         </div>
+                       ))}
+                     </div>
+                   </div>
+
+                   <div className="space-y-2 col-span-2">
                      <Label>Verification Context</Label>
                      <Input placeholder="e.g. Discussing suspicious transaction #9921..." />
                    </div>
