@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { 
   ShieldCheck, 
   Search, 
@@ -29,9 +28,16 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useState } from "react";
 
 export default function BusinessDashboard() {
   const [activeView, setActiveView] = useState("verifications");
+  const [, setLocation] = useLocation();
+
+  const handleCreateRequest = () => {
+    setActiveView("alerts");
+    // In a real app, this might open a modal, but here we switch to the alerts view which has the form
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 flex font-sans text-slate-900">
@@ -47,30 +53,41 @@ export default function BusinessDashboard() {
         </div>
         
         <nav className="flex-1 p-4 space-y-1">
-          {[
-            { id: "verifications", icon: ShieldCheck, label: "Verifications" },
-            { id: "alerts", icon: BellRing, label: "Comms Alerts" },
-            { id: "customers", icon: Users, label: "Customers" },
-          ].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveView(item.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeView === item.id 
-                  ? "bg-indigo-600 text-white" 
-                  : "hover:bg-slate-800 text-slate-400 hover:text-white"
-              }`}
-            >
-              <item.icon size={18} />
-              {item.label}
-            </button>
-          ))}
+          <button
+            onClick={() => setActiveView("verifications")}
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              activeView === "verifications" 
+                ? "bg-indigo-600 text-white" 
+                : "hover:bg-slate-800 text-slate-400 hover:text-white"
+            }`}
+          >
+            <ShieldCheck size={18} /> Verifications
+          </button>
+          
+          <button
+            onClick={() => setActiveView("alerts")}
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              activeView === "alerts" 
+                ? "bg-indigo-600 text-white" 
+                : "hover:bg-slate-800 text-slate-400 hover:text-white"
+            }`}
+          >
+            <BellRing size={18} /> New Request
+          </button>
+
+          <Link href="/business/customers">
+             <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800">
+               <Users size={18} /> Customers
+             </button>
+          </Link>
         </nav>
 
         <div className="p-4 border-t border-slate-800 space-y-1">
-          <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800">
-            <Settings size={18} /> Settings
-          </button>
+          <Link href="/business/settings">
+            <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800">
+              <Settings size={18} /> Settings
+            </button>
+          </Link>
           <Link href="/business">
             <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800">
               <LogOut size={18} /> Logout
@@ -85,7 +102,7 @@ export default function BusinessDashboard() {
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
               {activeView === "verifications" ? "Identity Verifications" : 
-               activeView === "alerts" ? "Communication Alerts" : "Customer Directory"}
+               activeView === "alerts" ? "Create Verification Request" : "Customer Directory"}
             </h1>
             <p className="text-slate-500 text-sm mt-1">Manage your secure customer interactions.</p>
           </div>
@@ -95,7 +112,10 @@ export default function BusinessDashboard() {
                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
                <Input className="pl-9 bg-white border-slate-200" placeholder="Search users..." />
              </div>
-             <Button className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2">
+             <Button 
+                onClick={handleCreateRequest}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2"
+             >
                <Plus size={16} /> New Request
              </Button>
           </div>
@@ -107,8 +127,8 @@ export default function BusinessDashboard() {
               <CardHeader className="border-b border-slate-100 bg-slate-50/50 pb-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle className="text-lg font-semibold text-slate-900">Send Communication Alert</CardTitle>
-                    <p className="text-sm text-slate-500 mt-1">Notify a customer that you will be contacting them to prevent fraud.</p>
+                    <CardTitle className="text-lg font-semibold text-slate-900">Initiate Customer Contact</CardTitle>
+                    <p className="text-sm text-slate-500 mt-1">Notify a customer that you will be contacting them. This creates a verified alert on their device.</p>
                   </div>
                 </div>
               </CardHeader>
@@ -166,7 +186,7 @@ export default function BusinessDashboard() {
               </CardContent>
             </Card>
 
-            <h3 className="text-lg font-bold text-slate-900 mt-8">Alert History</h3>
+            <h3 className="text-lg font-bold text-slate-900 mt-8">Request History</h3>
             <Card className="border-slate-200 shadow-sm overflow-hidden bg-white">
               <Table>
                 <TableHeader className="bg-slate-50">
