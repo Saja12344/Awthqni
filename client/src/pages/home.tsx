@@ -22,19 +22,19 @@ export default function Home() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative aspect-square w-full max-w-[200px] mx-auto rounded-3xl overflow-hidden border border-primary/20 shadow-2xl shadow-primary/10 group"
+        className="relative aspect-square w-full max-w-[200px] mx-auto rounded-3xl overflow-hidden border border-primary/20 shadow-2xl shadow-primary/10 group cursor-pointer hover:scale-105 transition-transform duration-300"
       >
-        <div className="absolute inset-0 bg-background/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-6 text-center">
-          <div className="relative w-48 h-48 mb-6">
+        <div className="absolute inset-0 bg-background/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-4 text-center">
+          <div className="relative w-32 h-32 mb-2">
              {/* Animated QR Border */}
             <div className="absolute inset-0 border-2 border-primary/30 rounded-xl" />
             <div className="absolute inset-0 border-2 border-primary rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
             
             {/* Corner Markers */}
-            <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary" />
-            <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary" />
-            <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary" />
-            <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary" />
+            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-primary" />
+            <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-primary" />
+            <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-primary" />
+            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-primary" />
 
             {/* Scanning Line Animation */}
             <motion.div 
@@ -44,15 +44,15 @@ export default function Home() {
             />
 
             <div className="w-full h-full bg-black flex items-center justify-center">
-               <svg viewBox="0 0 100 100" className="w-full h-full p-4 opacity-80">
+               <svg viewBox="0 0 100 100" className="w-full h-full p-2 opacity-90">
                  <path fill="currentColor" d="M10,10 h30 v30 h-30 z M60,10 h30 v30 h-30 z M10,60 h30 v30 h-30 z M50,50 h10 v10 h-10 z M70,70 h10 v10 h-10 z" className="text-foreground" />
                  <path fill="currentColor" d="M20,20 h10 v10 h-10 z M70,20 h10 v10 h-10 z M20,70 h10 v10 h-10 z" className="text-primary" />
                </svg>
             </div>
           </div>
           
-          <h2 className="text-lg font-bold text-foreground">Identity Active</h2>
-          <p className="text-xs text-muted-foreground mt-1">Tap to reveal ZKP Proof</p>
+          <h2 className="text-sm font-bold text-foreground">Identity Active</h2>
+          <p className="text-[10px] text-muted-foreground">Tap to reveal Proof</p>
         </div>
         
         {/* Background Image Effect */}
